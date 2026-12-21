@@ -1,0 +1,113 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "DF_InsuranceGold",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "DefaultDestination": {
+      "queryId": "85659c36-d115-4cdf-8e40-e549c1c8b055",
+      "queryName": "DefaultDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "DimAgency": {
+      "queryId": "e869a652-9d34-4268-80a2-6b4938bcfc4c",
+      "queryName": "DimAgency"
+    },
+    "DimAgency_DataDestination": {
+      "queryId": "6b6cca4a-1ba8-4206-b3c1-f1604e9fc1d2",
+      "queryName": "DimAgency_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "DimClaim": {
+      "queryId": "adf21db3-53d3-446d-aeb2-f3b224229488",
+      "queryName": "DimClaim"
+    },
+    "DimClaim_DataDestination": {
+      "queryId": "de5904c4-259a-4430-8440-fe90b99159c7",
+      "queryName": "DimClaim_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "DimCoverage": {
+      "queryId": "6f3a5d7a-fb3c-472c-8792-738048db93a2",
+      "queryName": "DimCoverage"
+    },
+    "DimDate": {
+      "queryId": "7c272b21-4057-4cc2-abd1-7c9f606f91bb",
+      "queryName": "DimDate"
+    },
+    "DimDate_DataDestination": {
+      "queryId": "5cf4dc9a-5941-4e42-b7b0-8e68f35242cd",
+      "queryName": "DimDate_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "DimInsured": {
+      "queryId": "74ad1230-de93-45b7-9406-196113bb60e2",
+      "queryName": "DimInsured"
+    },
+    "DimInsured_DataDestination": {
+      "queryId": "69e276b4-ac43-47cf-be08-629216133a77",
+      "queryName": "DimInsured_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "DimPolicy": {
+      "queryId": "94f52214-1ddb-4084-a0d9-d4dc6562aa15",
+      "queryName": "DimPolicy"
+    },
+    "DimPolicy_DataDestination": {
+      "queryId": "362364a6-3b5a-4b52-ba71-ddd98186561f",
+      "queryName": "DimPolicy_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "DimVehicles": {
+      "queryId": "523fc263-5524-4673-8d9b-4f612da2a0b7",
+      "queryName": "DimVehicles"
+    },
+    "DimVehicles_DataDestination": {
+      "queryId": "f5736cd2-641b-425d-9a6f-ecf218421793",
+      "queryName": "DimVehicles_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "Merge_DataDestination": {
+      "queryId": "d5129383-61b4-481b-b299-b78b00c6db50",
+      "queryName": "Merge_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "NavigationQuery": {
+      "queryId": "638ed24d-c543-4cc5-92cd-900336eed7ad",
+      "queryName": "NavigationQuery",
+      "isHidden": true,
+      "loadEnabled": false
+    },
+    "UQ_policyCoverages": {
+      "queryId": "8e38ee26-6fb3-4bbb-98de-8b0aa8c75b38",
+      "queryName": "UQ_policyCoverages"
+    },
+    "refCoverage": {
+      "queryId": "05f88cdd-91d9-4abc-9056-8ffe8cf25844",
+      "queryName": "refCoverage"
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"35bff290-4a84-4c09-a863-043660730483\",\"DatasourceId\":\"2a59f835-1ed0-4dda-98ad-a90fe3a5cce2\"}"
+    },
+    {
+      "path": "Warehouse",
+      "kind": "Warehouse",
+      "connectionId": "{\"ClusterId\":\"35bff290-4a84-4c09-a863-043660730483\",\"DatasourceId\":\"add67b3d-f08d-4293-9f24-b003b0a951b3\"}"
+    }
+  ]
+}

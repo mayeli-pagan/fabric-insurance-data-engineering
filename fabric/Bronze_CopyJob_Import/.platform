@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "CopyJob",
+    "displayName": "Bronze_CopyJob_Import",
+    "description": "This is used to insert the contents of cvs sample data into delta tables comprising the project's Bronze layer."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "68a1de0c-5593-b859-4752-afc87d9208ac"
+  }
+}

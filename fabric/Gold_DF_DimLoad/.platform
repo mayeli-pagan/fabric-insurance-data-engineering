@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "Gold_DF_DimLoad",
+    "description": "This item is used to populate data warehouse Dimension tables; the gold layer."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f24b63f2-d886-a8ae-48b7-cda4785c910d"
+  }
+}

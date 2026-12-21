@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "Gold_Notebook",
+    "description": "This notebook contains ETL logic used to populate InsuranceDW's Fact tables."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "334fd473-7d22-a759-424d-e72eea5f9bc4"
+  }
+}

@@ -1,0 +1,9 @@
+TRUNCATE TABLE Gold.DimAgency;
+TRUNCATE TABLE Gold.DimClaim;
+TRUNCATE TABLE Gold.DimCoverage;
+TRUNCATE TABLE Gold.DimDate;
+TRUNCATE TABLE Gold.DimInsured;
+TRUNCATE TABLE Gold.DimPolicy;
+TRUNCATE TABLE Gold.DimVehicle;
+TRUNCATE TABLE Gold.FactClaimPayment;
+TRUNCATE TABLE Gold.FactPremiumTransaction;

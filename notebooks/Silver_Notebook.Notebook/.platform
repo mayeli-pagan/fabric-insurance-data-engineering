@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "Silver_Notebook",
+    "description": "This notebook contains ETL logic applied to the Bronze delta tables for the purposes of populating silver layer tables."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "37f76870-63c1-b169-47bb-ffd7c97bb5d9"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Warehouse",
+    "displayName": "InsuranceDW",
+    "description": ""
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3c0a6a9e-3316-ae3c-41eb-0d0d7ec6005f"
+  }
+}

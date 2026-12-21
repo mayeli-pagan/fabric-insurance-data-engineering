@@ -1,0 +1,13 @@
+agency_id,agency_name,city,state,channel,commission_rate
+A001,Lakeview Insurance,Aurora,IL,Direct Partner,0.106
+A002,Prairie State Agency,Elgin,IL,Direct Partner,0.1209
+A003,Metro Auto Coverage,Joliet,IL,Direct Partner,0.1451
+A004,Northstar Insurance,Aurora,IL,Direct Partner,0.1283
+A005,Community Choice,Gary,IN,MGA,0.1624
+A006,RoadReady Insurance,Hammond,IN,Direct Partner,0.1601
+A007,Summit Risk Partners,Racine,WI,MGA,0.1629
+A008,Midwest Select,Racine,WI,Independent Agent,0.1593
+A009,Beacon Auto Insurance,Houston,TX,Independent Agent,0.1367
+A010,BridgePoint Agency,Dallas,TX,Independent Agent,0.1265
+A011,Lone Star Auto,Rockford,IL,Independent Agent,0.1335
+A012,Great Lakes Coverage,Racine,WI,Direct Partner,0.1337

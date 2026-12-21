@@ -1,0 +1,653 @@
+{
+  "properties": {
+    "jobMode": "Batch",
+    "source": {
+      "type": "DelimitedText",
+      "connectionSettings": {
+        "type": "Lakehouse",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "fea36d72-2543-87de-47bb-10b4a01ec9d1",
+          "rootFolder": "Files"
+        }
+      }
+    },
+    "destination": {
+      "type": "LakehouseTable",
+      "connectionSettings": {
+        "type": "Lakehouse",
+        "typeProperties": {
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "artifactId": "fea36d72-2543-87de-47bb-10b4a01ec9d1",
+          "rootFolder": "Tables"
+        }
+      }
+    },
+    "policy": {
+      "timeout": "0.12:00:00",
+      "retry": 0
+    }
+  },
+  "activities": [
+    {
+      "id": "388184fd-70a1-446c-9e3b-488f30aaaec9",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "fileName": "agencies.csv"
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "multiline": true,
+            "quoteChar": "\""
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {}
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "Bronze",
+            "table": "agencies"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false,
+          "enableChangeDataFeed": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator",
+          "mappings": [
+            {
+              "source": {
+                "name": "agency_id",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "agency_id",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "agency_name",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "agency_name",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "city",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "city",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "state",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "state",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "channel",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "channel",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "commission_rate",
+                "type": "String",
+                "physicalType": "String"
+              },
+              "destination": {
+                "name": "commission_rate",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "batch_id",
+                "type": "String"
+              },
+              "destination": {
+                "name": "batch_id",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "ingestion_timestamp",
+                "type": "String"
+              },
+              "destination": {
+                "name": "ingestion_timestamp",
+                "physicalType": "string"
+              }
+            },
+            {
+              "source": {
+                "name": "source_file_name",
+                "type": "String"
+              },
+              "destination": {
+                "name": "source_file_name",
+                "physicalType": "string"
+              }
+            }
+          ]
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        },
+        "auditColumns": [
+          {
+            "name": "source_file_name",
+            "value": "$$FILEPATH"
+          },
+          {
+            "name": "ingestion_timestamp",
+            "value": "$$NOW"
+          },
+          {
+            "name": "batch_id",
+            "value": "$$COPYJOBID"
+          }
+        ]
+      }
+    },
+    {
+      "id": "8a43a632-73ea-4cd5-935c-066b23dab57e",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "fileName": "claim_payments.csv"
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "multiline": true,
+            "quoteChar": "\""
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {}
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "Bronze",
+            "table": "claimPayments"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false,
+          "enableChangeDataFeed": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        },
+        "auditColumns": [
+          {
+            "name": "source_file_name",
+            "value": "$$FILEPATH"
+          },
+          {
+            "name": "ingestion_timestamp",
+            "value": "$$NOW"
+          },
+          {
+            "name": "batch_id",
+            "value": "$$COPYJOBID"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a6ead7ef-08d4-4048-af46-0aaafe845f6a",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "fileName": "claims.csv"
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "multiline": true,
+            "quoteChar": "\""
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {}
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "Bronze",
+            "table": "claims"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false,
+          "enableChangeDataFeed": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        },
+        "auditColumns": [
+          {
+            "name": "source_file_name",
+            "value": "$$FILEPATH"
+          },
+          {
+            "name": "ingestion_timestamp",
+            "value": "$$NOW"
+          },
+          {
+            "name": "batch_id",
+            "value": "$$COPYJOBID"
+          }
+        ]
+      }
+    },
+    {
+      "id": "0394ccaa-7b90-49fe-b54e-901c2e9e92b0",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "fileName": "coverage_reference.csv"
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "multiline": true,
+            "quoteChar": "\""
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {}
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "Bronze",
+            "table": "coverageReference"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false,
+          "enableChangeDataFeed": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        },
+        "auditColumns": [
+          {
+            "name": "source_file_name",
+            "value": "$$FILEPATH"
+          },
+          {
+            "name": "ingestion_timestamp",
+            "value": "$$NOW"
+          },
+          {
+            "name": "batch_id",
+            "value": "$$COPYJOBID"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cfebecc7-9f77-4d81-b598-371ab1d6fe3a",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "fileName": "insureds.csv"
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "multiline": true,
+            "quoteChar": "\""
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {}
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "Bronze",
+            "table": "insureds"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false,
+          "enableChangeDataFeed": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        },
+        "auditColumns": [
+          {
+            "name": "source_file_name",
+            "value": "$$FILEPATH"
+          },
+          {
+            "name": "ingestion_timestamp",
+            "value": "$$NOW"
+          },
+          {
+            "name": "batch_id",
+            "value": "$$COPYJOBID"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ee13fa53-6a19-4e3e-bd19-b18566854661",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "fileName": "vehicles.csv"
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "multiline": true,
+            "quoteChar": "\""
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {}
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "Bronze",
+            "table": "vehicles"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false,
+          "enableChangeDataFeed": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        },
+        "auditColumns": [
+          {
+            "name": "source_file_name",
+            "value": "$$FILEPATH"
+          },
+          {
+            "name": "ingestion_timestamp",
+            "value": "$$NOW"
+          },
+          {
+            "name": "batch_id",
+            "value": "$$COPYJOBID"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dade90e7-b94f-4a10-9f8b-695db49fb02e",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "fileName": "premium_transactions.csv"
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "multiline": true,
+            "quoteChar": "\""
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {}
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "Bronze",
+            "table": "premiumTransactions"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false,
+          "enableChangeDataFeed": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        },
+        "auditColumns": [
+          {
+            "name": "source_file_name",
+            "value": "$$FILEPATH"
+          },
+          {
+            "name": "ingestion_timestamp",
+            "value": "$$NOW"
+          },
+          {
+            "name": "batch_id",
+            "value": "$$COPYJOBID"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d5e4b0e1-23cc-4fb8-b1df-b2a5f94d8e47",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "fileName": "policy_coverages.csv"
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "multiline": true,
+            "quoteChar": "\""
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {}
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "Bronze",
+            "table": "policyCoverages"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false,
+          "enableChangeDataFeed": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        },
+        "auditColumns": [
+          {
+            "name": "source_file_name",
+            "value": "$$FILEPATH"
+          },
+          {
+            "name": "ingestion_timestamp",
+            "value": "$$NOW"
+          },
+          {
+            "name": "batch_id",
+            "value": "$$COPYJOBID"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f3a39f5a-d517-418d-8a9e-cd5f9ce523ad",
+      "properties": {
+        "source": {
+          "datasetSettings": {
+            "location": {
+              "type": "LakehouseLocation",
+              "fileName": "policies.csv"
+            },
+            "columnDelimiter": ",",
+            "escapeChar": "\\",
+            "firstRowAsHeader": true,
+            "multiline": true,
+            "quoteChar": "\""
+          },
+          "storeSettings": {
+            "recursive": true,
+            "enablePartitionDiscovery": false
+          },
+          "formatSettings": {}
+        },
+        "destination": {
+          "partitionOption": "None",
+          "writeBehavior": "Overwrite",
+          "datasetSettings": {
+            "schema": "Bronze",
+            "table": "policies"
+          },
+          "applyVOrder": false,
+          "enableTimestampNtz": false,
+          "enableChangeDataFeed": false
+        },
+        "enableStaging": false,
+        "translator": {
+          "type": "TabularTranslator"
+        },
+        "typeConversionSettings": {
+          "typeConversion": {
+            "allowDataTruncation": true,
+            "treatBooleanAsNumber": false
+          }
+        },
+        "auditColumns": [
+          {
+            "name": "source_file_name",
+            "value": "$$FILEPATH"
+          },
+          {
+            "name": "ingestion_timestamp",
+            "value": "$$NOW"
+          },
+          {
+            "name": "batch_id",
+            "value": "$$COPYJOBID"
+          }
+        ]
+      }
+    }
+  ]
+}

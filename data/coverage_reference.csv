@@ -1,0 +1,8 @@
+coverage_code,coverage_name,coverage_group
+BI,Bodily Injury Liability,Liability
+PD,Property Damage Liability,Liability
+UM,Uninsured Motorist,Liability
+UIM,Underinsured Motorist,Liability
+MED,Medical Payments,First Party
+COMP,Comprehensive,Physical Damage
+COLL,Collision,Physical Damage
